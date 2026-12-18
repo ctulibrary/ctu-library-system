@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CTU Scanner Tester</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #eaf3fc;
+  text-align: center;
+  padding: 20px;
+}
+.container {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  max-width: 450px;
+  margin: auto;
+}
+h2 { color: #07529a; }
+input {
+  width: 90%;
+  padding: 14px;
+  font-size: 17px;
+  margin: 15px 0;
+  border: 1px solid #aaa;
+  border-radius: 8px;
+}
+button {
+  padding: 13px 20px;
+  background: #146cb5;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+}
+#result {
+  margin-top: 20px;
+  padding: 18px;
+  border-radius: 10px;
+  font-weight: bold;
+}
+.valid {
+  background: #d8f5df;
+  color: #12632c;
+}
+.invalid {
+  background: #ffe0e0;
+  color: #a00000;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>CTU LIBRARY SCANNER</h2>
+<p>Scan QR Code or Barcode</p>
+
+<input
+  id="scanner"
+  placeholder="Scan here..."
+  autofocus
+  onkeydown="if(event.key==='Enter') checkCode()"
+>
+
+<button onclick="checkCode()">CHECK CODE</button>
+
+<div id="result">
+Waiting for scan...
+</div>
+
+</div>
+
+<script>
+
+// SAMPLE REGISTERED LIBRARY BOOKS
+const books = [
+ {
+   code: "CTU-BOOK-1001",
+   title: "Introduction to Programming"
+ },
+ {
+   code: "CTU-BOOK-1002",
+   title: "Computer Fundamentals"
+ },
+ {
+   code: "CTU-BOOK-1003",
+   title: "Web Development Basics"
+ }
+];
+
+function checkCode() {
+
+ const scanned =
+ document.getElementById("scanner").value.trim();
+
+ const result =
+ document.getElementById("result");
+
+ if (!scanned) {
+   result.className = "invalid";
+   result.innerHTML = "PLEASE SCAN A CODE";
+   return;
+ }
+
+ const book = books.find(
+   item => item.code === scanned
+ );
+
+ if (book) {
+
+   result.className = "valid";
+
+   result.innerHTML =
+     "VALID LIBRARY BOOK<br><br>" +
+     "Title: " + book.title +
+     "<br>Book ID: " + book.code;
+
+ } else {
+
+   result.className = "invalid";
+
+   result.innerHTML =
+     "NOT A LIBRARY BOOK<br><br>" +
+     "Unknown QR / Barcode";
+
+ }
+
+ document.getElementById("scanner").value = "";
+ document.getElementById("scanner").focus();
+}
+
+</script>
+
+</body>
+</html>
