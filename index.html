@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Automated Book Borrowing System</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #eef4f0;
+    margin: 0;
+    text-align: center;
+    color: #203b2d;
+}
+
+header {
+    background: #245c40;
+    color: white;
+    padding: 25px;
+}
+
+h1 {
+    margin: 5px;
+}
+
+nav {
+    margin: 25px;
+}
+
+button {
+    background: #287448;
+    color: white;
+    border: none;
+    padding: 14px 22px;
+    margin: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background: #174d2e;
+}
+
+.container {
+    background: white;
+    max-width: 500px;
+    margin: 25px auto;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px #cccccc;
+}
+
+input {
+    padding: 12px;
+    width: 80%;
+    margin: 10px;
+    border: 1px solid #aaa;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+.hidden {
+    display: none;
+}
+
+#message {
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+footer {
+    margin-top: 40px;
+    padding: 20px;
+    background: #245c40;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Welcome to the Library!</h1>
+    <h2>Automated Book Borrowing System</h2>
+    <p>CTU Library</p>
+</header>
+
+<nav>
+    <button onclick="showPage('borrow')">BORROW</button>
+    <button onclick="showPage('tracking')">TRACKING</button>
+    <button onclick="showPage('return')">RETURN</button>
+</nav>
+
+<div class="container" id="home">
+    <h2>Library Self-Service Kiosk</h2>
+    <p>Borrow your books quickly and easily.</p>
+    <p>Please select BORROW to begin.</p>
+</div>
+
+<div class="container hidden" id="borrow">
+    <h2>Borrow a Book</h2>
+
+    <p>Step 1: Scan the barcode of your book.</p>
+
+    <input id="bookCode"
+           placeholder="Scan Book Barcode"
+           autofocus
+           onkeydown="if(event.key==='Enter') searchBook()">
+
+    <button onclick="searchBook()">SEARCH BOOK</button>
+
+    <div id="bookDetails"></div>
+
+    <div id="fingerprintArea" class="hidden">
+        <p>Step 2: Verify your identity.</p>
+
+        <button onclick="scanFingerprint()">
+            SCAN FINGERPRINT
+        </button>
+
+        <p id="fingerprintStatus">
+            Fingerprint not verified.
+        </p>
+    </div>
+
+    <div id="confirmArea" class="hidden">
+        <button onclick="confirmBorrow()">
+            CONFIRM BORROW
+        </button>
+    </div>
+
+    <p id="message"></p>
+</div>
+
+<div class="container hidden" id="tracking">
+    <h2>Borrowing Tracking</h2>
+    <p>Borrowed books will appear here in the future.</p>
+</div>
+
+<div class="container hidden" id="return">
+    <h2>Book Return</h2>
+    <p>Scan the book barcode to begin the return process.</p>
+    <input id="returnCode" placeholder="Scan Book Barcode">
+    <button onclick="returnBook()">RETURN BOOK</button>
+    <p id="returnMessage"></p>
+</div>
+
+<footer>
+    <p>CTU Library | Automated Book Borrowing System</p>
+    <p>Knowledge is the key to success.</p>
+</footer>
+
+<script>
+const books = [
+    {
+        id: "1001",
+        title: "Introduction to Programming",
+        author: "John Smith",
+        category: "Computer Science",
+        available: true
+    },
+    {
+        id: "1002",
+        title: "English Grammar",
+        author: "Maria Santos",
+        category: "English",
+        available: true
+    },
+    {
+        id: "1003",
+        title: "Basic Mathematics",
+        author: "Robert Brown",
+        category: "Mathematics",
+        available: true
+    }
+];
+
+let selectedBook = null;
+let fingerprintVerified = false;
+
+function showPage(page) {
+    document.getElementById("home").classList.add("hidden");
+    document.getElementById("borrow").classList.add("hidden");
+    document.getElementById("tracking").classList.add("hidden");
+    document.getElementById("return").classList.add("hidden");
+
+    document.getElementById(page).classList.remove("hidden");
+}
+
+function searchBook() {
+    let code = document.getElementById("bookCode").value.trim();
+
+    selectedBook = books.find(book => book.id === code);
+    fingerprintVerified = false;
+
+    document.getElementById("fingerprintArea").classList.add("hidden");
+    document.getElementById("confirmArea").classList.add("hidden");
+    document.getElementById("message").innerText = "";
+
+    if (!selectedBook) {
+        document.getElementById("bookDetails").innerHTML =
+            "<p>Book not found. Please scan a valid barcode.</p>";
+        return;
+    }
+
+    if (!selectedBook.available) {
+        document.getElementById("bookDetails").innerHTML =
+            "<p>This book is currently borrowed.</p>";
+        return;
+    }
+
+    document.getElementById("bookDetails").innerHTML =
+        "<h3>Book Details</h3>" +
+        "<p><b>Book ID:</b> " + selectedBook.id + "</p>" +
+        "<p><b>Title:</b> " + selectedBook.title + "</p>" +
+        "<p><b>Author:</b> " + selectedBook.author + "</p>" +
+        "<p><b>Category:</b> " + selectedBook.category + "</p>" +
+        "<p><b>Status:</b> Available</p>";
+
+    document.getElementById("fingerprintArea").classList.remove("hidden");
+}
+
+function scanFingerprint() {
+    // DEMO ONLY: This simulates fingerprint verification.
+    // A real fingerprint scanner requires compatible hardware
+    // and software integration.
+
+    fingerprintVerified = true;
+
+    document.getElementById("fingerprintStatus").innerText =
+        "Fingerprint verified! (Demo Mode)";
+
+    document.getElementById("confirmArea").classList.remove("hidden");
+}
+
+function confirmBorrow() {
+    if (!selectedBook || !fingerprintVerified) {
+        document.getElementById("message").innerText =
+            "Please scan the book and verify your fingerprint first.";
+        return;
+    }
+
+    selectedBook.available = false;
+
+    document.getElementById("message").innerText =
+        "Borrowing successful! Book: " + selectedBook.title;
+
+    document.getElementById("bookDetails").innerHTML +=
+        "<p><b>New Status:</b> Borrowed</p>";
+
+    document.getElementById("confirmArea").classList.add("hidden");
+}
+
+function returnBook() {
+    let code = document.getElementById("returnCode").value.trim();
+    let book = books.find(item => item.id === code);
+
+    if (!book) {
+        document.getElementById("returnMessage").innerText =
+            "Book not found.";
+        return;
+    }
+
+    if (book.available) {
+        document.getElementById("returnMessage").innerText =
+            "This book is not currently borrowed.";
+        return;
+    }
+
+    book.available = true;
+
+    document.getElementById("returnMessage").innerText =
+        "Book returned successfully: " + book.title;
+}
+</script>
+
+</body>
+</html>
