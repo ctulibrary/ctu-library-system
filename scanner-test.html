@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CTU QR Scanner Test</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #eaf3ff;
+  text-align: center;
+  padding: 20px;
+}
+.container {
+  background: white;
+  max-width: 450px;
+  margin: auto;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 3px 12px #aaa;
+}
+h1 { color: #0756a5; }
+input {
+  width: 90%;
+  padding: 14px;
+  font-size: 18px;
+  margin: 15px 0;
+}
+button {
+  padding: 12px 22px;
+  background: #0756a5;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-size: 16px;
+}
+#result {
+  margin-top: 20px;
+  font-size: 20px;
+  font-weight: bold;
+}
+#qr {
+  margin: 20px auto;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>CTU LIBRARY</h1>
+<h2>QR SCANNER TEST</h2>
+
+<p>Scan the sample QR code below.</p>
+
+<div id="qr"></div>
+
+<p>Expected Code: CTU-BOOK-1001</p>
+
+<input
+  type="text"
+  id="scannerInput"
+  placeholder="Scan QR code here"
+  autocomplete="off"
+>
+
+<br>
+<button onclick="checkCode()">CHECK CODE</button>
+<button onclick="clearInput()">CLEAR</button>
+
+<div id="result">Waiting for scan...</div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script>
+const books = {
+  "CTU-BOOK-1001": "Introduction to Programming",
+  "CTU-BOOK-1002": "Computer Fundamentals",
+  "CTU-BOOK-1003": "Web Development"
+};
+
+const input = document.getElementById("scannerInput");
+const result = document.getElementById("result");
+
+new QRCode(document.getElementById("qr"), {
+  text: "CTU-BOOK-1001",
+  width: 180,
+  height: 180
+});
+
+function checkCode() {
+  const code = input.value.trim().toUpperCase();
+
+  if (books[code]) {
+    result.style.color = "green";
+    result.innerHTML =
+      "VALID LIBRARY BOOK<br>" + books[code];
+  } else {
+    result.style.color = "red";
+    result.innerHTML = "NOT A LIBRARY BOOK";
+  }
+}
+
+function clearInput() {
+  input.value = "";
+  result.style.color = "black";
+  result.innerHTML = "Waiting for scan...";
+  input.focus();
+}
+
+input.addEventListener("keydown", function(event) {
+  if (event.key === "Enter") {
+    checkCode();
+  }
+});
+
+window.onload = function() {
+  input.focus();
+};
+</script>
+
+</body>
+</html>
