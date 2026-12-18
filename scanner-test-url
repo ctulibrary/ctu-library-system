@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CTU QR Scanner Test</title>
+<style>
+body {
+  font-family: Arial;
+  background: #eaf3fc;
+  text-align: center;
+  padding: 20px;
+}
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  max-width: 450px;
+  margin: auto;
+}
+h2 { color: #07529a; }
+input {
+  width: 90%;
+  padding: 14px;
+  font-size: 17px;
+  margin: 15px 0;
+}
+button {
+  background: #146cb5;
+  color: white;
+  border: 0;
+  padding: 13px 20px;
+  border-radius: 8px;
+}
+#result {
+  padding: 15px;
+  margin-top: 20px;
+  border-radius: 10px;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+<h2>CTU QR SCANNER TEST</h2>
+<p>Scan the sample QR code below.</p>
+
+<!-- SAMPLE QR CODE -->
+<div id="qrcode"></div>
+<p><b>CTU-BOOK-1001</b></p>
+
+<hr>
+
+<p>Connect your USB QR scanner:</p>
+<input id="scan"
+placeholder="Scan QR code here"
+onkeydown="if(event.key==='Enter') checkCode()">
+
+<button onclick="checkCode()">CHECK SCAN</button>
+
+<div id="result">Waiting for scan...</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script>
+new QRCode(document.getElementById("qrcode"), {
+ text: "CTU-BOOK-1001",
+ width: 180,
+ height: 180
+});
+
+const books = {
+ "CTU-BOOK-1001": "Introduction to Programming"
+};
+
+function checkCode() {
+ const code = document.getElementById("scan").value.trim();
+ const result = document.getElementById("result");
+
+ if (books[code]) {
+   result.style.background = "#d8f5df";
+   result.style.color = "green";
+   result.innerHTML =
+     "VALID LIBRARY BOOK<br>" + books[code];
+ } else {
+   result.style.background = "#ffe0e0";
+   result.style.color = "red";
+   result.innerHTML = "NOT A LIBRARY BOOK";
+ }
+
+ document.getElementById("scan").value = "";
+ document.getElementById("scan").focus();
+}
+</script>
+
+</body>
+</html>
